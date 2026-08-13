@@ -324,6 +324,16 @@
 .leaflet-container.leaflet-container {
   font: inherit;
   background: var(--surface-sunken);
+
+  /* Leaflet positions its panes at z-index 400 and its controls at 1000. It
+     sets `position: relative` but no z-index, so those values compete in the
+     ROOT stacking context — which means a map paints over any overlay with a
+     smaller z-index, including the portaled profile modal.
+
+     Adding a z-index here turns the map into its own stacking context, so 400
+     and 1000 only mean anything relative to other Leaflet layers. The map as a
+     whole then sits at 0, and any positioned element above it wins normally. */
+  z-index: 0;
 }
 
 .leaflet-container .leaflet-popup-content-wrapper,
