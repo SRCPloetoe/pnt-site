@@ -4,13 +4,13 @@
 **Expected count:** 1 region image + up to 5 carousel
 **Filename prefix:** `region / carousel`
 
-Name the square card image region.jpg. Popup carousel images are carousel-01.jpg onward.
+Name the square card image region.png. Popup carousel images are carousel-01.png onward.
 
 ## Naming convention
 
-`<prefix>-<nn>.<ext>` — zero-padded, starting at 01. Example: `history-01.jpg`.
+`<prefix>-<nn>.<ext>` — zero-padded, starting at 01. Example: `history-01.png`.
 
 - Lowercase filenames, hyphens only, no spaces.
-- Prefer `.jpg` for photographs and `.png`/`.svg` for logos and graphics.
+- Prefer `.png` for photographs and `.png`/`.svg` for logos and graphics.
 - Captions, headings, and alt text live in the component code, never in filenames.
 - Numeric order determines display order.

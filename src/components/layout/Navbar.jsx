@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import Icon from '../ui/Icon.jsx'
 import ContactPopup from '../ContactPopup.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 import { useSite } from '../../context/siteContext.js'
 import { NAV_PRIMARY, ORG } from '../../constants'
 
@@ -140,14 +141,21 @@ export default function Navbar() {
         {/* Stage 2: utility items, inline only from xl up. */}
         <div className="ml-auto hidden xl:flex xl:items-center xl:gap-1">
           <UtilityItems />
+          <ThemeToggle />
         </div>
+
+        {/* The theme switch stays visible at every width — it is one icon and
+            burying it in the drawer makes it hard to find. */}
+        <span className="ml-auto flex items-center xl:ml-0 xl:hidden">
+          <ThemeToggle />
+        </span>
 
         <button
           type="button"
           onClick={() => setIsOpen((open) => !open)}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
-          className="ml-auto rounded-xs p-1.5 text-muted transition-colors hover:text-heading xl:hidden"
+          className="rounded-xs p-1.5 text-muted transition-colors hover:text-heading xl:hidden"
         >
           <Icon name={isOpen ? 'close' : 'menu'} size={22} />
         </button>

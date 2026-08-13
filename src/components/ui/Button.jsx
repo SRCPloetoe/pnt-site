@@ -40,7 +40,9 @@ export default function Button({
   const cursor = chrome ? '' : href ? 'cursor-external' : 'cursor-internal'
 
   const classes = [
-    'inline-flex items-center justify-center gap-2 rounded-sm transition-colors',
+    'inline-flex items-center justify-center gap-2 rounded-sm',
+    /* Slight press-in on click, for tactility. */
+    'transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] motion-reduce:active:scale-100',
     VARIANTS[variant],
     SIZES[size],
     cursor,

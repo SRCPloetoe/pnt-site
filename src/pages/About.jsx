@@ -8,6 +8,7 @@ import Article, {
 import Card from '../components/ui/Card.jsx'
 import ImagePlaceholder from '../components/ui/ImagePlaceholder.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
 import SectionHeader from '../components/ui/SectionHeader.jsx'
 import Wordmark from '../components/ui/Wordmark.jsx'
 import { PARTNERS } from '../data/partners.js'
@@ -36,7 +37,7 @@ const ABOUT_CAROUSEL = [
   },
 ].map((item, index) => ({
   ...item,
-  src: `/media/about/about-us/about-us-${String(index + 1).padStart(2, '0')}.jpg`,
+  src: `/media/about/about-us/about-us-${String(index + 1).padStart(2, '0')}.png`,
 }))
 
 function PartnerCard({ partner }) {
@@ -90,7 +91,7 @@ export default function About() {
             sentences is the right length for each paragraph in this section.
           </P>
           <Figure
-            src="/media/about/history/history-01.jpg"
+            src="/media/about/history/history-01.png"
             caption="Placeholder caption for a photo of the first Project NexTech program ever run."
           />
 
@@ -101,7 +102,7 @@ export default function About() {
             founding group, and what changed once programs ran regularly.
           </P>
           <Figure
-            src="/media/about/history/history-02.jpg"
+            src="/media/about/history/history-02.png"
             caption="Placeholder caption for a photo from our earliest period of growth."
           />
 
@@ -116,7 +117,7 @@ export default function About() {
             programs made that possible and which regions came first.
           </P>
           <Figure
-            src="/media/about/history/history-03.jpg"
+            src="/media/about/history/history-03.png"
             caption="Placeholder caption for a photo from our first programs outside San Diego."
           />
 
@@ -126,7 +127,7 @@ export default function About() {
             Constitution that still governs how decisions get made.
           </P>
           <Figure
-            src="/media/about/history/history-04.jpg"
+            src="/media/about/history/history-04.png"
             caption="Placeholder caption for a photo from the period when the organization formalized."
           />
 
@@ -140,7 +141,7 @@ export default function About() {
             still ahead rather than on past achievements.
           </P>
           <Figure
-            src="/media/about/history/history-05.jpg"
+            src="/media/about/history/history-05.png"
             caption="Placeholder caption for a recent photo representing where the organization is today."
           />
         </ArticleSection>
@@ -173,13 +174,16 @@ export default function About() {
       <section className="mt-20">
         <SectionHeader>Our partners</SectionHeader>
 
-        <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <Reveal
+          as="ul"
+          className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+        >
           {PARTNERS.map((partner) => (
             <li key={partner.name}>
               <PartnerCard partner={partner} />
             </li>
           ))}
-        </ul>
+        </Reveal>
       </section>
     </div>
   )

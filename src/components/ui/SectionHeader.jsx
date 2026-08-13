@@ -5,24 +5,26 @@
  * the page. `small` renders the accent-colored, smaller variant used for the
  * "Interested in applying?" and "Start your own group today!" prompts.
  */
+import Reveal from './Reveal.jsx'
+
 export default function SectionHeader({ children, subtitle, small = false, id, className = '' }) {
   if (small) {
     return (
-      <h2
-        id={id}
+      <Reveal
+        as="h2"
         className={`text-center font-display text-xl font-semibold text-accent ${className}`}
       >
-        {children}
-      </h2>
+        <span id={id}>{children}</span>
+      </Reveal>
     )
   }
 
   return (
-    <div className={`text-center ${className}`}>
+    <Reveal className={`text-center ${className}`}>
       <h2 id={id} className="font-display text-3xl font-semibold tracking-tight">
         {children}
       </h2>
       {subtitle && <p className="mt-1.5 text-sm text-muted">{subtitle}</p>}
-    </div>
+    </Reveal>
   )
 }

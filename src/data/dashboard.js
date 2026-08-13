@@ -189,7 +189,7 @@ export const MEMBERSHIPS = [
  * here. Editing lives wherever PNT manages member records.
  */
 export const PROFILE = {
-  photo: '/media/leadership/executive-committee/member-01/portrait.jpg',
+  photo: '/media/leadership/executive-committee/member-01/portrait.png',
   name: 'Nexus Tech',
   roles: ['Executive Committee member', 'Project group lead', 'NT member'],
   grade: '11th grade',

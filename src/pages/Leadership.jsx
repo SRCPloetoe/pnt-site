@@ -4,6 +4,7 @@ import ProfileCard from '../components/profile/ProfileCard.jsx'
 import ProfileModal from '../components/profile/ProfileModal.jsx'
 import Card from '../components/ui/Card.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
 import SectionHeader from '../components/ui/SectionHeader.jsx'
 import {
   BOARD_OF_ADVISORS,
@@ -40,7 +41,7 @@ function memberDetails(member) {
 
 function MemberGrid({ members, onOpen }) {
   return (
-    <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <Reveal as="ul" className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {members.map((member) => (
         <li key={member.id}>
           <ProfileCard
@@ -51,7 +52,7 @@ function MemberGrid({ members, onOpen }) {
           />
         </li>
       ))}
-    </ul>
+    </Reveal>
   )
 }
 
@@ -96,7 +97,7 @@ export default function Leadership() {
             name-only cards fill the two columns beside the chair and the fifth
             wraps underneath it; at two columns the third wraps underneath; at
             one column everything simply stacks. */}
-        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal as="ul" className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <li className="row-span-2">
             <ProfileCard
               image={BOARD_OF_ADVISORS_FEATURED.image}
@@ -115,7 +116,7 @@ export default function Leadership() {
               </Card>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </section>
 
       <section className="mt-20 text-center">

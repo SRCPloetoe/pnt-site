@@ -11,7 +11,10 @@ export default function Card({ children, as: Tag = 'div', interactive = false, c
     <Tag
       className={[
         'rounded-md border border-border bg-surface',
-        interactive && 'transition-colors hover:border-border-strong',
+        /* A 2px lift on hover — enough to feel responsive, small enough not to
+           jostle a grid of cards. */
+        interactive &&
+          'transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-lg motion-reduce:hover:translate-y-0',
         className,
       ]
         .filter(Boolean)

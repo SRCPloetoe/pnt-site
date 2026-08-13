@@ -9,6 +9,7 @@ import Article, {
 import BigNumber from '../components/ui/BigNumber.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
 import { BIG_NUMBERS, IMPACT_REPORTS, MYMAP } from '../constants'
 
 /** Long captions, per the brief — these stand in for volunteer quotes. */
@@ -17,7 +18,7 @@ const VOLUNTEER_CAROUSEL = [
   'This is a placeholder caption standing in for a quote from a volunteer who moved from assisting classes to leading a department, describing what changed about the work and what they had to learn to make that step.',
   'This is a placeholder caption standing in for a quote from a volunteer who started a project group in their own city, covering how they recruited other students and what the first few months actually looked like.',
 ].map((caption, index) => ({
-  src: `/media/impact/volunteers/volunteers-${String(index + 1).padStart(2, '0')}.jpg`,
+  src: `/media/impact/volunteers/volunteers-${String(index + 1).padStart(2, '0')}.png`,
   caption,
 }))
 
@@ -64,12 +65,12 @@ export default function Impact() {
       <section className="mt-10">
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {BIG_NUMBERS.map((number, index) => (
-            <li key={number.key}>
+            <Reveal as="li" key={number.key} delay={(index % 4) * 70}>
               {/* Offsetting by the row index turns the alternation into a
                   checkerboard, so the second row of four starts on blue
                   instead of repeating the first row's orange. */}
               <BigNumber number={number} index={index + Math.floor(index / 4)} />
-            </li>
+            </Reveal>
           ))}
         </ul>
       </section>
@@ -83,7 +84,7 @@ export default function Impact() {
               student between walking in and walking out.
             </P>
             <Figure
-              src="/media/impact/students/students-01.jpg"
+              src="/media/impact/students/students-01.png"
               caption="Placeholder caption for a photo of students during a program."
             />
 
@@ -105,7 +106,7 @@ export default function Impact() {
               science fairs, join robotics teams, or start their own projects.
             </P>
             <Figure
-              src="/media/impact/students/students-02.jpg"
+              src="/media/impact/students/students-02.png"
               caption="Placeholder caption for a photo of a student presenting their work."
             />
           </ArticleSection>
@@ -141,7 +142,7 @@ export default function Impact() {
               school partners play in making that possible.
             </P>
             <Figure
-              src="/media/impact/communities/communities-01.jpg"
+              src="/media/impact/communities/communities-01.png"
               caption="Placeholder caption for a photo from a community program."
             />
 

@@ -95,7 +95,7 @@ export default function ContactPopup() {
       ref={panelRef}
       role="dialog"
       aria-label="Contact Project NexTech"
-      className="absolute inset-x-3 top-full z-50 mt-4 rounded-md border border-border bg-surface-raised p-5 shadow-2xl sm:inset-x-auto sm:right-4 sm:w-[380px]"
+      className="absolute inset-x-3 top-full z-50 mt-4 rounded-md border border-border bg-surface-raised p-5 shadow-2xl motion-safe:animate-[pop-in_180ms_ease-out] sm:inset-x-auto sm:right-4 sm:w-[380px]"
     >
       <div className="mb-4 flex items-start justify-between gap-4">
         <h2 className="font-display text-lg font-semibold text-heading">Contact us</h2>

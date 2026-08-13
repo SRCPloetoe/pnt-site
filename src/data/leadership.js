@@ -23,9 +23,9 @@ function member({ index, group, name, roles, school, grade, joinDate, region, li
        shown in the popup, since people commonly hold more than one. */
     role: roles[0],
     roles,
-    image: `${dir}/portrait.jpg`,
+    image: `${dir}/portrait.png`,
     carousel: Array.from({ length: CAROUSEL_LENGTH }, (_, i) => ({
-      src: `${dir}/carousel-${String(i + 1).padStart(2, '0')}.jpg`,
+      src: `${dir}/carousel-${String(i + 1).padStart(2, '0')}.png`,
       caption: `A placeholder caption for photo ${i + 1} of ${name}.`,
     })),
     paragraphs: [
@@ -130,7 +130,7 @@ export const BOARD_OF_ADVISORS_FEATURED = {
   id: 'advisor-featured',
   name: 'Placeholder Name 19',
   role: 'Lead Advisor',
-  image: '/media/leadership/board-of-advisors/member-01/portrait.jpg',
+  image: '/media/leadership/board-of-advisors/member-01/portrait.png',
 }
 
 /** Name and role only — no portrait, no popup. */

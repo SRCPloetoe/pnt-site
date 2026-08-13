@@ -61,6 +61,71 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Semantic tokens: LIGHT
+
+   Only the semantic layer is redefined — the brand palette above is unchanged.
+
+   The same values appear twice on purpose, and plain CSS has no way to avoid
+   it: once for "system prefers light and the visitor has not chosen dark", and
+   once for "the visitor explicitly chose light". Keep the two blocks in sync.
+
+   Note --accent-alt reverts to the true PNT blue here. The lifted #5c9de0
+   exists only because the real brand blue is too dim on dark surfaces; on a
+   white ground the actual brand color is correct.
+--------------------------------------------------------------------------- */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #ffffff;
+    --surface: #f7f8f9;
+    --surface-raised: #ffffff;
+    --surface-sunken: #eef0f2;
+
+    --border: #e3e6ea;
+    --border-strong: #c6cbd2;
+
+    --heading: #0d0e10;
+    --text: #2b2f36;
+    --text-muted: #5c636d;
+    --text-faint: #868d97;
+
+    --accent: var(--pnt-orange);
+    --accent-hover: var(--pnt-orange-dim);
+    --accent-alt: var(--pnt-blue);
+    --accent-alt-hover: var(--pnt-blue-dim);
+
+    --accent-wash: rgb(242 76 2 / 0.08);
+    --accent-alt-wash: rgb(64 131 204 / 0.1);
+
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --surface: #f7f8f9;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eef0f2;
+
+  --border: #e3e6ea;
+  --border-strong: #c6cbd2;
+
+  --heading: #0d0e10;
+  --text: #2b2f36;
+  --text-muted: #5c636d;
+  --text-faint: #868d97;
+
+  --accent: var(--pnt-orange);
+  --accent-hover: var(--pnt-orange-dim);
+  --accent-alt: var(--pnt-blue);
+  --accent-alt-hover: var(--pnt-blue-dim);
+
+  --accent-wash: rgb(242 76 2 / 0.08);
+  --accent-alt-wash: rgb(64 131 204 / 0.1);
+
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
    Map semantic tokens onto Tailwind utilities.
    `inline` is important: it makes the generated utilities reference the CSS
    variable at runtime instead of baking in the value, which is what allows a
@@ -289,7 +354,9 @@
 }
 
 .leaflet-container .leaflet-control-attribution {
-  background: rgb(13 14 16 / 0.75);
+  /* Follows the page ground rather than a fixed dark, so it stays readable in
+     light mode too. */
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
   color: var(--text-faint);
   font-size: 10px;
 }
@@ -312,6 +379,26 @@
 /* ---------------------------------------------------------------------------
    Keyframes
 --------------------------------------------------------------------------- */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes cta-rise {
   from {
     opacity: 0;

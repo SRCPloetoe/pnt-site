@@ -8,9 +8,9 @@ Name each file after the organization instead of a number, e.g. partner-qualcomm
 
 ## Naming convention
 
-`<prefix>-<nn>.<ext>` — zero-padded, starting at 01. Example: `history-01.jpg`.
+`<prefix>-<nn>.<ext>` — zero-padded, starting at 01. Example: `history-01.png`.
 
 - Lowercase filenames, hyphens only, no spaces.
-- Prefer `.jpg` for photographs and `.png`/`.svg` for logos and graphics.
+- Prefer `.png` for photographs and `.png`/`.svg` for logos and graphics.
 - Captions, headings, and alt text live in the component code, never in filenames.
 - Numeric order determines display order.

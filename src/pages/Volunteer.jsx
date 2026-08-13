@@ -39,7 +39,7 @@ const CAROUSEL_IN_PERSON = [
   'Placeholder caption about mentoring a robotics team after school.',
   'Placeholder caption about running a booth at a community event.',
 ].map((caption, index) => ({
-  src: `/media/volunteer/in-person/in-person-${String(index + 1).padStart(2, '0')}.jpg`,
+  src: `/media/volunteer/in-person/in-person-${String(index + 1).padStart(2, '0')}.png`,
   caption,
 }))
 
@@ -49,7 +49,7 @@ const CAROUSEL_ONLINE = [
   'Placeholder caption about designing graphics for social media.',
   'Placeholder caption about building tools for the software department.',
 ].map((caption, index) => ({
-  src: `/media/volunteer/online/online-${String(index + 1).padStart(2, '0')}.jpg`,
+  src: `/media/volunteer/online/online-${String(index + 1).padStart(2, '0')}.png`,
   caption,
 }))
 
@@ -148,7 +148,7 @@ export default function Volunteer() {
               A placeholder highlight line about why students keep volunteering.
             </Highlight>
             <Figure
-              src="/media/volunteer/why-volunteer/why-volunteer-01.jpg"
+              src="/media/volunteer/why-volunteer/why-volunteer-01.png"
               caption="Placeholder caption for a photo of volunteers running a program."
             />
 

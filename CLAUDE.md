@@ -30,7 +30,12 @@ Work is sequenced into six phases. **Stop at the end of each phase and wait for 
 | 3 | Simple pages — Home, About, Contribute, Terms, Policies | ✅ **Complete** |
 | 4 | Complex pages — Curriculum, Leadership, Project Groups, Volunteer, Impact | ✅ **Complete** |
 | 5 | Hardest — Programs (map + search), Dashboard | ✅ **Complete** |
-| 6 | Light mode and its toggle | ⬜ Next |
+| 6 | Light mode, animations, testing, launch doc | ✅ **Complete** |
+
+**All six phases are done.** `LAUNCH_READINESS.md` at the repo root is now the
+working document: it lists everything standing between this build and a live
+site on projectnextech.org, tagged by blocker / content / backend / polish and
+organized per page.
 
 **Out of scope until explicitly requested:** real programs backend, real Google OAuth, deployment to GitHub Pages/custom domain, Cloudflare Web Analytics, real images, real leadership/partner/project-group data, impact report PDFs, production Donorbox wiring.
 
@@ -303,6 +308,44 @@ All Dashboard figures are placeholder (`src/data/dashboard.js`). Its date-range 
 **`DASHBOARD_LINK_GROUPS`** replaced the brief's flat main/additional split, which was hard to scan with every link on screen. Links are grouped by kind (Forms, Spreadsheets, Documents, Google Workspace, Site and social), each group carrying a default icon that individual links can override — the socials use their brand marks.
 
 `src/components/PageStub.jsx` is gone — every route is now a real page.
+
+## Phase 6 notes
+
+Delivered: light mode with a navbar toggle, sitewide animations, a full
+desktop/mobile pass in both themes, and `LAUNCH_READINESS.md`.
+
+**Theme.** `SiteProvider` holds `theme` (the preference, which may be
+`'system'`) and derives `resolvedTheme` (what is actually on screen). Anything
+branching on appearance — the map's tile layer — reads `resolvedTheme`. On
+`'system'` the `data-theme` attribute is *removed* so the CSS media query takes
+over; an explicit choice sets it and persists to localStorage.
+
+The light tokens appear **twice** in `index.css` — once under
+`@media (prefers-color-scheme: light)` scoped to `:root:not([data-theme='dark'])`,
+once under `:root[data-theme='light']`. Plain CSS has no way to share them.
+**Keep the two blocks in sync.**
+
+`--accent-alt` reverts to the true PNT blue `#4083cc` in light mode; the lifted
+`#5c9de0` exists only because the brand blue is dim on dark surfaces.
+
+**Animations.** `ui/Reveal` fades content up on scroll, once, via
+IntersectionObserver. Reduced motion is handled in the state initializer
+(starting `shown` at true) rather than with a setState in the effect. Applied
+to `PageHeader`, `SectionHeader`, card grids, and Home's sections — **not**
+inside `ArticleSection`, because a transformed ancestor becomes the
+`offsetParent` and would corrupt the rail's `offsetTop` measurements.
+
+Card hover lift, button press, and modal/popup entrances are all CSS, guarded
+by `motion-reduce:` variants on top of the global reduced-motion rule.
+
+**All image paths are `.png`.** The media READMEs say so too.
+
+> **Encoding warning.** `Get-Content`/`Set-Content` in Windows PowerShell 5.1
+> read as ANSI and write UTF-8-with-BOM, which double-encodes every non-ASCII
+> character (em-dashes, curly quotes, accents) and prepends a BOM. A bulk
+> find-and-replace done that way corrupted 83 files here and had to be reversed
+> byte-by-byte. **Use Node for bulk text edits in this repo**, or pass
+> `-Encoding utf8` explicitly to *both* read and write.
 
 ## Lint config
 

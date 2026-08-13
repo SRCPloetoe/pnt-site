@@ -22,7 +22,7 @@ import ImagePlaceholder from '../ui/ImagePlaceholder.jsx'
  *   <Article>
  *     <ArticleSection title="History">
  *       <P>First paragraph…</P>
- *       <Figure src="/media/about/history/history-01.jpg" caption="…" />
+ *       <Figure src="/media/about/history/history-01.png" caption="…" />
  *       <P>Second paragraph…</P>
  *       <Highlight>A pulled quote.</Highlight>
  *     </ArticleSection>

@@ -64,9 +64,9 @@ export const PROJECT_GROUPS = Array.from({ length: 20 }, (_, i) => {
     id: `group-${index}`,
     name: `Placeholder Group ${index}`,
     code: groupCode(index),
-    image: `${dir}/region.jpg`,
+    image: `${dir}/region.png`,
     carousel: Array.from({ length: CAROUSEL_LENGTH }, (_, j) => ({
-      src: `${dir}/carousel-${String(j + 1).padStart(2, '0')}.jpg`,
+      src: `${dir}/carousel-${String(j + 1).padStart(2, '0')}.png`,
       caption: `A placeholder caption for photo ${j + 1} from this group.`,
     })),
     paragraphs: [

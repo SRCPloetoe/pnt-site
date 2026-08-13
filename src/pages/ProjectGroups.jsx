@@ -5,6 +5,7 @@ import ProfileCard from '../components/profile/ProfileCard.jsx'
 import ProfileModal from '../components/profile/ProfileModal.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
 import SectionHeader from '../components/ui/SectionHeader.jsx'
 import { PROJECT_GROUPS } from '../data/projectGroups.js'
 import { DEFAULT_VIEW } from '../data/venueCoordinates.js'
@@ -85,7 +86,7 @@ export default function ProjectGroups() {
         <PntMap markers={groupMarkers} center={DEFAULT_VIEW.center} zoom={DEFAULT_VIEW.zoom} />
       </div>
 
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <Reveal as="ul" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {PROJECT_GROUPS.map((group) => (
           <li key={group.id}>
             <ProfileCard
@@ -116,7 +117,7 @@ export default function ProjectGroups() {
             />
           </li>
         ))}
-      </ul>
+      </Reveal>
 
       <section className="mt-20 text-center">
         <SectionHeader small>Start your own group today!</SectionHeader>

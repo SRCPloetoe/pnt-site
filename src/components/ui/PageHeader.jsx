@@ -2,9 +2,11 @@
  * Page title and subtitle. Left-aligned by default, which the brief sets as
  * the site-wide default; pass `centered` for the pages that opt out.
  */
+import Reveal from './Reveal.jsx'
+
 export default function PageHeader({ title, subtitle, centered = false, children }) {
   return (
-    <header className={`mb-10 ${centered ? 'text-center' : ''}`}>
+    <Reveal as="header" className={`mb-10 ${centered ? 'text-center' : ''}`}>
       <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
       {subtitle && (
         <p
@@ -16,6 +18,6 @@ export default function PageHeader({ title, subtitle, centered = false, children
         </p>
       )}
       {children}
-    </header>
+    </Reveal>
   )
 }

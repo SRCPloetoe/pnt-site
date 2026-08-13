@@ -47,7 +47,7 @@ export default function ProfileModal({ open, onClose, title, subtitle, carousel,
         type="button"
         aria-label="Close"
         onClick={onClose}
-        className="fixed inset-0 cursor-default bg-black/70"
+        className="fixed inset-0 cursor-default bg-black/70 motion-safe:animate-[fade-in_180ms_ease-out]"
       />
 
       <div
@@ -56,7 +56,7 @@ export default function ProfileModal({ open, onClose, title, subtitle, carousel,
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className="relative my-auto w-full max-w-4xl rounded-md border border-border bg-surface-raised shadow-2xl focus:outline-none"
+        className="relative my-auto w-full max-w-4xl rounded-md border border-border bg-surface-raised shadow-2xl focus:outline-none motion-safe:animate-[pop-in_220ms_ease-out]"
       >
         {/* Tight bottom padding here and a small top padding below keep the
             gap between the subtitle and the carousel narrow. */}

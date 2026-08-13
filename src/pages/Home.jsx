@@ -2,6 +2,7 @@ import RotatingTagline from '../components/home/RotatingTagline.jsx'
 import BigNumber from '../components/ui/BigNumber.jsx'
 import Button from '../components/ui/Button.jsx'
 import Carousel from '../components/ui/Carousel.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
 import Wordmark from '../components/ui/Wordmark.jsx'
 import { useSite } from '../context/siteContext.js'
 import { BIG_NUMBERS, HOME_CTAS } from '../constants'
@@ -24,7 +25,7 @@ const CAROUSEL = [
   'A placeholder caption from a partner-hosted program.',
   'A placeholder caption showing students at the end of a course.',
 ].map((caption, index) => ({
-  src: `/media/home/carousel/home-carousel-${String(index + 1).padStart(2, '0')}.jpg`,
+  src: `/media/home/carousel/home-carousel-${String(index + 1).padStart(2, '0')}.png`,
   caption,
 }))
 
@@ -43,11 +44,11 @@ export default function Home() {
 
       {/* Capped rather than full-bleed: at the container's full width a 16:9
           frame is tall enough to push the CTAs and Big Numbers off-screen. */}
-      <section className="mx-auto max-w-[900px] text-center">
+      <Reveal as="section" className="mx-auto max-w-[900px] text-center">
         <Carousel items={CAROUSEL} ratio="16:9" />
-      </section>
+      </Reveal>
 
-      <section>
+      <Reveal as="section">
         <ul className="flex flex-wrap gap-3">
           {HOME_CTAS.map((cta) => (
             <li key={cta.label}>
@@ -62,14 +63,15 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
+      </Reveal>
 
       <section>
         <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {homeNumbers.map((number, index) => (
-            <li key={number.key}>
+            /* Staggered so the row assembles left to right. */
+            <Reveal as="li" key={number.key} delay={index * 70}>
               <BigNumber number={number} index={index} />
-            </li>
+            </Reveal>
           ))}
         </ul>
       </section>

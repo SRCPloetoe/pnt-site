@@ -4,6 +4,7 @@ import Card from '../components/ui/Card.jsx'
 import Carousel from '../components/ui/Carousel.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
 import Tag from '../components/ui/Tag.jsx'
 import { COURSES, courseMediaDir, normalizeMaterial } from '../data/courses.js'
 import { MATERIAL_ICONS, SUBJECTS } from '../constants'
@@ -13,7 +14,7 @@ const SHOTS_PER_CARD = 5
 function carouselItems(course) {
   const dir = courseMediaDir(course)
   return Array.from({ length: SHOTS_PER_CARD }, (_, index) => ({
-    src: `${dir}/shot-${String(index + 1).padStart(2, '0')}.jpg`,
+    src: `${dir}/shot-${String(index + 1).padStart(2, '0')}.png`,
     alt: '',
   }))
 }
@@ -177,13 +178,19 @@ export default function Curriculum() {
         })}
       </div>
 
-      <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {/* Keyed on the subject so switching tabs replays the reveal, which
+          makes the swap read as intentional rather than as a flicker. */}
+      <Reveal
+        key={subjectId}
+        as="ul"
+        className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+      >
         {courses.map((course) => (
           <li key={course.code}>
             <CourseCard course={course} />
           </li>
         ))}
-      </ul>
+      </Reveal>
     </div>
   )
 }

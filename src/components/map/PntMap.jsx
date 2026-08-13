@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { MapContainer, Marker, Popup, TileLayer, ZoomControl, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import { useSite } from '../../context/siteContext.js'
 
 /**
  * Shared Leaflet map, used by the Programs search and the Project Groups page.
@@ -15,7 +16,12 @@ import 'leaflet/dist/leaflet.css'
  * and a brand-colored pin fits the site better than fixing the image paths.
  */
 
-const TILE_URL = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+/* CARTO ships matching light and dark basemaps, so the map follows the site
+   theme instead of punching a bright hole in a dark page (or vice versa). */
+const TILE_URLS = {
+  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+  light: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+}
 const TILE_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
 
@@ -94,6 +100,8 @@ export default function PntMap({
   popupPadTopLeft = [24, 24],
   className = '',
 }) {
+  const { resolvedTheme } = useSite()
+
   return (
     <MapContainer
       center={center}
@@ -108,7 +116,13 @@ export default function PntMap({
       {/* Not rendered while frozen: Leaflet controls sit at z-index 1000 and
           would otherwise punch through the Programs page's scrim. */}
       {interactive && <ZoomControl position="topright" />}
-      <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
+      {/* Keyed so a theme change swaps the layer rather than leaving the old
+          tiles cached in place. */}
+      <TileLayer
+        key={resolvedTheme}
+        url={TILE_URLS[resolvedTheme] ?? TILE_URLS.dark}
+        attribution={TILE_ATTRIBUTION}
+      />
       <ViewController center={center} zoom={zoom} />
       <InteractionController enabled={interactive} />
 
