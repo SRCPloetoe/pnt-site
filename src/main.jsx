@@ -11,10 +11,13 @@ import '@fontsource-variable/jetbrains-mono'
 import './index.css'
 import App from './App.jsx'
 import SiteProvider from './context/SiteProvider.jsx'
+import { routerBasename } from './lib/asset.js'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* basename keeps routing correct when the site is served from a subpath,
+        as it is on GitHub project pages. Empty at a domain root. */}
+    <BrowserRouter basename={routerBasename}>
       <SiteProvider>
         <App />
       </SiteProvider>

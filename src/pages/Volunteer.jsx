@@ -10,6 +10,7 @@ import Icon from '../components/ui/Icon.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import SectionHeader from '../components/ui/SectionHeader.jsx'
 import Wordmark from '../components/ui/Wordmark.jsx'
+import { asset } from '../lib/asset.js'
 import { DISCORD, MEDIA_LINKS } from '../constants'
 
 /**
@@ -106,7 +107,7 @@ export default function Volunteer() {
               {/* Redirect cursor glyph as a static affordance. It stays PNT
                   blue while the logo itself keeps Discord's own blurple. */}
               <img
-                src="/cursors/link-external.svg"
+                src={asset('/cursors/link-external.svg')}
                 alt=""
                 width="40"
                 height="40"

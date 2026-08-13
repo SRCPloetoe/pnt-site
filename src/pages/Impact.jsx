@@ -10,6 +10,7 @@ import BigNumber from '../components/ui/BigNumber.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
+import { asset } from '../lib/asset.js'
 import { BIG_NUMBERS, IMPACT_REPORTS, MYMAP } from '../constants'
 
 /** Long captions, per the brief — these stand in for volunteer quotes. */
@@ -162,7 +163,7 @@ export default function Impact() {
                 {IMPACT_REPORTS.map((report, index) => (
                   <li key={report.label}>
                     <a
-                      href={report.path}
+                      href={asset(report.path)}
                       target="_blank"
                       rel="noreferrer"
                       /* Alternates orange/blue down the list, matching the Big

@@ -2,9 +2,16 @@ name: Deploy to GitHub Pages
 
 # Publishes the built site to GitHub Pages on every push to master, and on
 # demand from the Actions tab.
+#
+# `deploy/github-pages` is the branch that publishes to
+# srcploetoe.github.io/pnt-site. `master` is kept for the eventual custom
+# domain, which needs a different base path and the CNAME file back.
+#
+# workflow_dispatch also allows running this by hand from any branch via the
+# Actions tab.
 on:
   push:
-    branches: [master]
+    branches: [deploy/github-pages]
   workflow_dispatch:
 
 # Uses the modern Pages flow (artifact + deploy-pages) rather than pushing a
@@ -39,7 +46,14 @@ jobs:
       # `npm run build` also triggers the postbuild step, which copies
       # index.html to 404.html. GitHub Pages knows nothing about client-side
       # routes, so without that copy every URL except / 404s on refresh.
+      #
+      # VITE_BASE must match where the site is served from. Project pages live
+      # under /<repo>/, so asset and router paths need that prefix. When this
+      # moves to a custom domain at a root, delete the env block (or set it to
+      # '/') and restore public/CNAME.
       - run: npm run build
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
 
       - uses: actions/configure-pages@v5
 

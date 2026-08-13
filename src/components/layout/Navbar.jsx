@@ -4,6 +4,7 @@ import Icon from '../ui/Icon.jsx'
 import ContactPopup from '../ContactPopup.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 import { useSite } from '../../context/siteContext.js'
+import { asset } from '../../lib/asset.js'
 import { NAV_PRIMARY, ORG } from '../../constants'
 
 /**
@@ -126,7 +127,7 @@ export default function Navbar() {
           aria-label={`${ORG.name} home`}
           className="mr-4 shrink-0 transition-opacity hover:opacity-80"
         >
-          <img src="/media/logo.png" alt={ORG.name} className="h-9 w-auto" />
+          <img src={asset('/media/logo.png')} alt={ORG.name} className="h-9 w-auto" />
         </NavLink>
 
         {/* Stage 1: primary links, inline from lg up. */}

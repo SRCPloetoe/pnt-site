@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Icon from './Icon.jsx'
+import { asset } from '../../lib/asset.js'
 
 /**
  * An image slot that degrades into a labelled placeholder.
@@ -51,8 +52,12 @@ export default function ImagePlaceholder({
         </div>
       ) : (
         <div className={`${frame} bg-surface-sunken`}>
+          {/* Nearly every media path on the site arrives here, so resolving
+              the base URL once in this component covers most of them. The
+              placeholder above still shows the authored path, which is what
+              someone dropping files in needs to see. */}
           <img
-            src={src}
+            src={asset(src)}
             alt={alt}
             loading="lazy"
             onError={() => setFailed(true)}

@@ -6,6 +6,7 @@ import Button from '../components/ui/Button.jsx'
 import Icon from '../components/ui/Icon.jsx'
 import { getCourse } from '../data/courses.js'
 import { DEFAULT_VIEW, REGION_VIEWS, VENUE_COORDINATES } from '../data/venueCoordinates.js'
+import { asset } from '../lib/asset.js'
 import { DATA_PATHS, FILTER_ANY, GRADES, ONLINE_REGION } from '../constants'
 
 /**
@@ -153,7 +154,7 @@ export default function Programs() {
   useEffect(() => {
     const controller = new AbortController()
 
-    fetch(DATA_PATHS.programsCsv, { signal: controller.signal })
+    fetch(asset(DATA_PATHS.programsCsv), { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(`programs.csv returned ${response.status}`)
         return response.text()
