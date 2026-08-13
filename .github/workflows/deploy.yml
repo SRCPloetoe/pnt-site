@@ -1,0 +1,58 @@
+name: Deploy to GitHub Pages
+
+# Publishes the built site to GitHub Pages on every push to master, and on
+# demand from the Actions tab.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Uses the modern Pages flow (artifact + deploy-pages) rather than pushing a
+# gh-pages branch, so build output never lands in git history.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; queue instead. In-progress runs finish so a
+# half-uploaded artifact is not published.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # `npm ci` respects the lockfile exactly, unlike `npm install`.
+      - run: npm ci
+
+      - run: npm run lint
+
+      # `npm run build` also triggers the postbuild step, which copies
+      # index.html to 404.html. GitHub Pages knows nothing about client-side
+      # routes, so without that copy every URL except / 404s on refresh.
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
