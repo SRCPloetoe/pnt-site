@@ -1,0 +1,16 @@
+# about/philosophy
+
+**Aspect ratio:** 4:3 (landscape)
+**Expected count:** 0-2
+**Filename prefix:** `philosophy`
+
+Optional supporting imagery.
+
+## Naming convention
+
+`<prefix>-<nn>.<ext>` — zero-padded, starting at 01. Example: `history-01.jpg`.
+
+- Lowercase filenames, hyphens only, no spaces.
+- Prefer `.jpg` for photographs and `.png`/`.svg` for logos and graphics.
+- Captions, headings, and alt text live in the component code, never in filenames.
+- Numeric order determines display order.

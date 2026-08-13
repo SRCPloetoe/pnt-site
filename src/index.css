@@ -1,111 +1,343 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   PNT design tokens
+   ---------------------------------------------------------------------------
+   Two layers, deliberately:
+
+   1. BRAND palette (--pnt-*) — fixed hex values that never change between
+      light and dark mode. These are the organization's colors.
+   2. SEMANTIC tokens (--bg, --text, ...) — what components actually consume.
+      Dark mode is the default and lives on :root.
+
+   Phase 6 (light mode) only has to add a `:root[data-theme='light']` block
+   redefining the SEMANTIC layer. No component should ever reference a
+   --pnt-* value or a raw hex directly; always go through a semantic token,
+   otherwise light mode will require touching every component.
+--------------------------------------------------------------------------- */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* -- Brand palette (theme-independent) -- */
+  --pnt-orange: #f24c02;
+  --pnt-orange-soft: #ff6b2c; /* hover/brighter on dark surfaces */
+  --pnt-orange-dim: #b83a05; /* pressed / low-emphasis */
+  --pnt-blue: #4083cc;
+  --pnt-blue-soft: #5c9de0; /* hover/brighter on dark surfaces */
+  --pnt-blue-dim: #2f6299; /* pressed / low-emphasis */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Third-party brand color, not a theme color — used only for the Discord
+     logo, which must stay recognizably Discord's own blurple. */
+  --brand-discord: #5865f2;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  /* Sponsor tier colors (used on the About page partner cards) */
+  --tier-bronze: #cd7f32;
+  --tier-silver: #b8bcc4;
+  --tier-gold: #d4a017;
+
+  /* -- Semantic tokens: DARK (default) -- */
+  --bg: #0d0e10;
+  --surface: #141619;
+  --surface-raised: #1b1e22;
+  --surface-sunken: #090a0b;
+
+  --border: #282c32;
+  --border-strong: #3a3f47;
+
+  --heading: #f4f5f6;
+  --text: #dfe2e6;
+  --text-muted: #98a0a9;
+  --text-faint: #6b737c;
+
+  --accent: var(--pnt-orange);
+  --accent-hover: var(--pnt-orange-soft);
+  --accent-alt: var(--pnt-blue-soft);
+  --accent-alt-hover: #7fb4ea;
+
+  /* Translucent accent washes for highlight blocks and tags */
+  --accent-wash: rgb(242 76 2 / 0.12);
+  --accent-alt-wash: rgb(64 131 204 / 0.14);
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------------
+   Map semantic tokens onto Tailwind utilities.
+   `inline` is important: it makes the generated utilities reference the CSS
+   variable at runtime instead of baking in the value, which is what allows a
+   [data-theme] override to re-theme the whole site in Phase 6.
+--------------------------------------------------------------------------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-heading: var(--heading);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-alt: var(--accent-alt);
+  --color-accent-alt-hover: var(--accent-alt-hover);
+  --color-accent-wash: var(--accent-wash);
+  --color-accent-alt-wash: var(--accent-alt-wash);
+
+  --color-bronze: var(--tier-bronze);
+  --color-silver: var(--tier-silver);
+  --color-gold: var(--tier-gold);
+
+  --color-discord: var(--brand-discord);
+
+  /* Inter is the primary face. Space Grotesk is reserved for headings and
+     accent text; JetBrains Mono for labels, dates, course codes, and code.
+     Per the brief, the words "Project NexTech" are ALWAYS set in Inter. */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Small-radius or sharp only — the brief explicitly rules out bubbly corners. */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+}
+
+/* ---------------------------------------------------------------------------
+   Base layer
+--------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--heading);
+    text-wrap: balance;
+  }
+
+  /* Keyboard focus stays visible everywhere; the brief asks for semantic HTML
+     and this is the one accessibility affordance that costs nothing. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent-wash);
+    color: var(--heading);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Custom link cursors
+
+   Per the brief: hovering a link swaps the cursor to a redirect glyph —
+   PNT orange for destinations inside this site, PNT blue for external ones.
+
+   Scope decision (confirmed): these apply to CONTENT links and to buttons
+   outside the site chrome. The navbar, footer, and Contact popup keep the
+   normal pointer.
+
+   Caveats worth knowing: custom cursors need explicit pixel dimensions in the
+   SVG, cap out around 32x32 in most browsers, require a fallback keyword, and
+   simply do not exist on touch devices — so they must stay decorative.
+--------------------------------------------------------------------------- */
+@layer components {
+  .cursor-internal {
+    cursor: url('/cursors/link-internal.svg') 8 8, pointer;
+  }
+
+  .cursor-external {
+    cursor: url('/cursors/link-external.svg') 8 8, pointer;
+  }
+
+  /* Content link treatment: accent colored, underline appears on hover.
+     Pairs with the cursor classes above. */
+  .link-internal {
+    color: var(--accent);
+    text-decoration: none;
+    cursor: url('/cursors/link-internal.svg') 8 8, pointer;
+    transition: color 150ms ease;
+  }
+
+  .link-internal:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .link-external {
+    color: var(--accent-alt);
+    text-decoration: none;
+    cursor: url('/cursors/link-external.svg') 8 8, pointer;
+    transition: color 150ms ease;
+  }
+
+  .link-external:hover {
+    color: var(--accent-alt-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scraper-protected email
+
+   Fragments are authored in REVERSED DOM order and flipped back visually here,
+   so the address is never contiguous in the DOM or in view-source. The
+   separators are pseudo-element content rather than text nodes, and selection
+   is disabled outright. See ProtectedEmail.jsx for the accepted tradeoffs.
+--------------------------------------------------------------------------- */
+@layer components {
+  .protected-email {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    white-space: pre;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .protected-email .sep-at::before {
+    content: ' [at] ';
+  }
+
+  .protected-email .sep-dot::before {
+    content: ' [dot] ';
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Article: full-width variant
+
+   Terms uses "enhanced article formatting" with only the left column. Scoping
+   the override to a parent class means nested <ArticleSection>s inherit it
+   without threading a prop or a context through.
+--------------------------------------------------------------------------- */
+.article--full .article-rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .article--full .article-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Leaflet
+
+   Leaflet ships its own light-themed popup, attribution, and zoom chrome,
+   which reads as a white box dropped onto a dark page. These overrides pull it
+   onto the site's tokens. Scoped to Leaflet's own class names, so they apply
+   wherever a map is used.
+--------------------------------------------------------------------------- */
+/* Every selector here is deliberately doubled up (.leaflet-container prefix,
+   or the class repeated) to outrank Leaflet's own rules on specificity rather
+   than on source order. Leaflet's stylesheet is imported from a lazily-loaded
+   chunk, so it lands in the document AFTER this file and would otherwise win
+   every tie. */
+.leaflet-container.leaflet-container {
+  font: inherit;
+  background: var(--surface-sunken);
+}
+
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
+  background: var(--surface-raised);
   color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+.leaflet-container .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md);
 }
 
-body {
+.leaflet-container .leaflet-popup-content {
   margin: 0;
+  width: auto !important;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--text-faint);
+  padding: 6px 6px 0 0;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: var(--heading);
+  background: transparent;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+.leaflet-container .leaflet-control-attribution {
+  background: rgb(13 14 16 / 0.75);
+  color: var(--text-faint);
+  font-size: 10px;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--accent-alt);
+}
+
+.leaflet-container .leaflet-bar a,
+.leaflet-container .leaflet-bar a:hover {
+  background: var(--surface-raised);
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+
+.leaflet-container .leaflet-bar a:hover {
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Keyframes
+--------------------------------------------------------------------------- */
+@keyframes cta-rise {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+/* ---------------------------------------------------------------------------
+   Motion
+   The brief asks for "very simple animations peppered throughout". Anything
+   added later should respect this guard.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
-p {
-  margin: 0;
-}
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

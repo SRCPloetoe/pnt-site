@@ -1,0 +1,16 @@
+# about/about-us
+
+**Aspect ratio:** 4:3 (landscape)
+**Expected count:** 5
+**Filename prefix:** `about-us`
+
+Single carousel in the right column.
+
+## Naming convention
+
+`<prefix>-<nn>.<ext>` — zero-padded, starting at 01. Example: `history-01.jpg`.
+
+- Lowercase filenames, hyphens only, no spaces.
+- Prefer `.jpg` for photographs and `.png`/`.svg` for logos and graphics.
+- Captions, headings, and alt text live in the component code, never in filenames.
+- Numeric order determines display order.
