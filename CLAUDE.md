@@ -8,6 +8,32 @@ A ground-up rebuild of **projectnextech.org** for Project NexTech (PNT), a stude
 
 **`initial_prompt_v1.md` at the repo root is the authoritative spec.** Read it before doing design or content work — it defines page-by-page structure, the "article formatting" convention, and content rules. When it conflicts with the current live site, the brief wins (the live site is the thing being replaced).
 
+## Deployment
+
+**Live at https://srcploetoe.github.io/pnt-site/** (verified 2026-08-13).
+
+| | |
+|---|---|
+| Deploy branch | `deploy/github-pages` |
+| Workflow | `.github/workflows/deploy.yml` — lints, builds, publishes on push to that branch |
+| Pages source | **GitHub Actions** (not "Deploy from a branch" — this repo holds source, not built output) |
+
+Three things had to line up, and each failed the build once before it worked:
+
+1. **Pages must be enabled** with build type `workflow`, or `actions/configure-pages` fails with "Get Pages site failed".
+2. **The `github-pages` environment must allow the deploy branch.** It defaults to the repo's default branch only, and rejects everything else *after* a successful build.
+3. **`VITE_BASE` must match the serving path.** Project pages serve from `/pnt-site/`, so the workflow sets it from the repo name. Runtime paths resolve through `asset()` in `src/lib/asset.js`.
+
+Deep links work but return **HTTP 404** with the right body — `postbuild` copies `index.html` to `404.html`, GitHub serves that for unknown paths, and the router takes over. Content is correct; only the status code is wrong. This is inherent to SPAs on GitHub Pages.
+
+### Moving to beta.projectnextech.org
+
+`master` is kept for this and still carries `public/CNAME`. It is blocked on a **Cloudflare redirect rule** that 301s `beta` to the apex — the redirect is served by Cloudflare itself, so it must be removed in the Cloudflare dashboard (Rules → Redirect Rules / Page Rules / Bulk Redirects). DNS is Porkbun → Cloudflare nameservers.
+
+When that clears: merge `deploy/github-pages` into `master`, restore `public/CNAME`, drop the `VITE_BASE` env block, and repoint the workflow trigger. `asset()` is a no-op at a domain root, so it stays. Set the DNS record to **DNS-only (grey cloud)** or GitHub cannot issue its certificate.
+
+**Delete `public/robots.txt` before serving the real domain** — it currently disallows all crawling, which is right for a staging URL and wrong for production.
+
 ## Commands
 
 ```bash
