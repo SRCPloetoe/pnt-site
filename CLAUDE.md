@@ -32,12 +32,38 @@ Work is sequenced into six phases. **Stop at the end of each phase and wait for 
 | 5 | Hardest — Programs (map + search), Dashboard | ✅ **Complete** |
 | 6 | Light mode, animations, testing, launch doc | ✅ **Complete** |
 
-**All six phases are done.** `LAUNCH_READINESS.md` at the repo root is now the
-working document: it lists everything standing between this build and a live
-site on projectnextech.org, tagged by blocker / content / backend / polish and
-organized per page.
+**All six phases are done.**
 
-**Out of scope until explicitly requested:** real programs backend, real Google OAuth, deployment to GitHub Pages/custom domain, Cloudflare Web Analytics, real images, real leadership/partner/project-group data, impact report PDFs, production Donorbox wiring.
+> ## ⚠️ This repo is the prototype, not the production site
+>
+> The real projectnextech.org is a ground-up rebuild in **Next.js 16 with CSS
+> Modules (no Tailwind), backed by Postgres, self-hosted on a VPS**, with the
+> frontend and backend built as separate services. That work happens in
+> **`../ProjectNextech.org-v3/`**, not here.
+>
+> The planning documents live there:
+>
+> - **`../ProjectNextech.org-v3/NEXTJS_MIGRATION.md`** — the plan of record:
+>   routing, the Tailwind→CSS Modules conversion, the Sheets→SQL migration, the
+>   frontend/backend split, and VPS deployment including backups.
+> - **`../ProjectNextech.org-v3/LAUNCH_READINESS.md`** — moved out of this repo,
+>   and updated for the decisions above. The file at this root is a pointer
+>   stub; the superseded version is at `git show 38b8e49:LAUNCH_READINESS.md`.
+> - `initial_prompt_v1.md` — **copied** there, and still here. Both repos keep
+>   it: it is the authoritative spec for the design implemented in this repo and
+>   for the design being reproduced in v3.
+>
+> **This repo stays the visual and behavioral source of truth**, and it is read
+> constantly during the rebuild — the port moves `src/components/`,
+> `src/constants/`, `src/context/`, `src/data/`, and all of `public/` across
+> largely verbatim, and the migration doc's "must not regress" list is drawn
+> from this file. Everything documented below is load-bearing. Keep it accurate;
+> don't strip it for being superseded.
+
+**Out of scope for this repo** (most of it is now scoped in the migration
+document instead): real programs backend, real Google OAuth, deployment,
+Cloudflare Web Analytics, real images, real leadership/partner/project-group
+data, impact report PDFs, production Donorbox wiring.
 
 ### Picking up at Phase 6
 
